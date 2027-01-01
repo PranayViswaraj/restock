@@ -2,9 +2,9 @@
 
 > **The AI decides. The code guards the money. PayPal moves it.**
 
-![Restock demo: Guardian blocks a 280% price trap](docs/demo.gif) <!-- TODO: record with ScreenToGif and save as docs/demo.gif -->
+![Guardian blocks an offer priced at 280% of normal](docs/screenshots/shield.png)
 
-**▶ Live demo:** _TODO: https://your-service.onrender.com_ · **🎬 Video (2:45):** _TODO: YouTube link_ · **No keys? It still runs:** every service has a labeled mock.
+**Try it with no keys:** [run it locally](#setup). Every outside service has a labeled mock.
 
 **The problem.** Small-business owners lose hours every week reordering supplies. Forget once and the cups run out mid-rush; rush and you overpay. AI agents could do this job, but **no owner will hand an AI their PayPal account**. Capability isn't the blocker. Trust is.
 
@@ -50,9 +50,9 @@ _Screenshots show mock mode (no keys). With keys, the header pills read **Live /
 
 ## Try it
 
-1. **Live:** open the hosted URL. A sleeping free server shows a "Waking up" screen for 30–60 seconds the first time. Click **Watch Restock work (60s)** or **Run the 60-second demo**.
-2. **Run locally with free sandbox keys:** see [Setup](#setup).
-3. **No keys? Run in demo mode:** skip the keys. Everything works on clearly labeled mocks (the pills say **Mock**).
+1. **No keys (quickest):** follow [Setup](#setup) and skip the keys. Everything works on clearly labeled mocks (the pills say **Mock**). Click **Watch Restock work (60s)** or **Run the 60-second demo**.
+2. **With free sandbox keys:** add them as described in [Setup](#setup).
+3. **Host your own:** see [Deploy to Render](#deploy-to-render-free).
 
 ## Features
 
@@ -174,10 +174,7 @@ Daily spend and savings bars, a rolling 7-day line and a dashed weekly-limit lin
 - SSE sends a 20-second heartbeat through Render's proxy.
 
 ### Channel3
-Not integrated. Product search runs on a mock catalog behind the same interface ([channel3.js](server/services/channel3.js), `TODO(Channel3)`), so the real API can be dropped in. The Decision Trace labels the source.
-
-### APIMatic
-_TODO (Pranay): describe how the APIMatic PayPal Context Plugin helped, with a screenshot. Delete this section if it wasn't used._
+Not integrated. Product search runs on a mock catalog behind the same interface ([channel3.js](server/services/channel3.js)), so the real API can be dropped in. The Decision Trace labels the source.
 
 ## Setup
 
