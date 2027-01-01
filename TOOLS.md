@@ -39,8 +39,7 @@ The same model powers four jobs:
 | **AG Charts Community** | Daily spend vs. the weekly limit: bars, a rolling line and a dashed limit line on one axis, with a table view. |
 | **Render** (free web service) | Hosts the API, the live update stream (SSE) and the React app from one service ([render.yaml](render.yaml)). |
 | **GitHub Actions** (free) | Scheduled daily agent check calling the protected `POST /api/cron/daily-run` ([.github/workflows/daily-agent.yml](.github/workflows/daily-agent.yml)). |
-| Channel3 | **Not integrated yet.** Product search uses a realistic mock catalog behind the same interface ([channel3.js](server/services/channel3.js), `TODO(Channel3)`). Not claimed. |
-| APIMatic | _TODO (Pranay): describe use of the PayPal Context Plugin, or delete this row._ |
+| Channel3 | **Not integrated yet.** Product search uses a realistic mock catalog behind the same interface ([channel3.js](server/services/channel3.js)). Not claimed. |
 
 ## Main frameworks
 
