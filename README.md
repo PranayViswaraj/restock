@@ -1,4 +1,6 @@
-# Restock: the trust layer for agentic commerce
+# Restock AI: the trust layer for agentic commerce
+
+[![tests](https://github.com/PranayViswaraj/restock/actions/workflows/ci.yml/badge.svg)](https://github.com/PranayViswaraj/restock/actions/workflows/ci.yml)
 
 > **The AI decides. The code guards the money. PayPal moves it.**
 
@@ -8,7 +10,7 @@
 
 **The problem.** Small-business owners lose hours every week reordering supplies. Forget once and the cups run out mid-rush; rush and you overpay. AI agents could do this job, but **no owner will hand an AI their PayPal account**. Capability isn't the blocker. Trust is.
 
-**The solution.** Restock is an AI purchasing agent for small businesses, built as three roles. Only one of them is AI:
+**The solution.** Restock AI is an AI purchasing agent for small businesses, built as three roles. Only one of them is AI:
 - 🟣 **Scout (AI)** reads sales, forecasts stock, compares local and international suppliers, and *proposes* purchases with a plain-English reason.
 - 🟠 **Guardian (code, never AI)** checks every proposal against the owner's **signed money mandate**. Its verdict is final.
 - 🟢 **Treasurer (code + PayPal)** protects the cash buffer, pays suppliers worldwide through PayPal, and writes hash-stamped receipts.
@@ -185,7 +187,7 @@ Requires **Node.js 20.12+** (`node -v`) and the free sandbox keys described in [
 cd restock
 npm run install-all
 npm run setup          # creates .env from .env.example (if missing) and seeds demo data
-npm test               # 51 Vitest tests
+npm test               # 52 Vitest tests
 npm run dev            # http://localhost:5173  (API on :3456)
 ```
 
@@ -238,7 +240,7 @@ git push -u origin main
 
 ## Tests
 
-`npm test` runs **51 Vitest tests**:
+`npm test` runs **52 Vitest tests**:
 - [guardian.test.js](server/tests/guardian.test.js): every rule and verdict.
 - [simulate.test.js](server/tests/simulate.test.js): the deterministic 30-day simulation, zero violations, and mandate parsing.
 - [ledger.test.js](server/tests/ledger.test.js): tamper, deletion and forgery detection.

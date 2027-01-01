@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vitest';
 import { simulate } from '../simulation/simulate.js';
 import { buildSales, buildInventory, buildSuppliers } from '../scripts/seed.js';
 import { MOCK_CATALOG } from '../services/channel3.js';
@@ -14,6 +14,19 @@ const base = () => ({
 });
 
 describe('30-day simulation', () => {
+  afterEach(() => vi.useRealTimers());
+
+  it('gives the same result on every day of the week, matching the README', () => {
+    for (let day = 1; day <= 7; day++) {
+      vi.useFakeTimers({ now: Date.UTC(2030, 0, day, 12) });
+      const { kpis } = simulate(base());
+      expect(kpis).toMatchObject({
+        stockoutsPrevented: 3, lostSalesAvoided: 180, moneySaved: 124.9, crossBorderSavings: 249.8,
+        autoPct: 55, riskyBlocked: 3, ruleViolations: 0, daysCashBuffer: 30,
+      });
+    }
+  });
+
   it('is deterministic: same inputs give identical output', () => {
     expect(JSON.stringify(simulate(base()))).toBe(JSON.stringify(simulate(base())));
   });
