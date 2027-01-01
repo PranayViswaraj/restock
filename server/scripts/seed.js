@@ -49,7 +49,9 @@ export function buildSales() {
   const sales = [];
   for (let daysAgo = DAYS; daysAgo >= 1; daysAgo--) {
     const date = isoDate(daysAgo);
-    const weekday = new Date(`${date}T12:00:00Z`).getUTCDay();
+    // Count weekdays as if today were always a Sunday. With the real weekday, the same seed gave
+    // different sales, and a different simulation result, depending on the day it was run.
+    const weekday = (7 - (daysAgo % 7)) % 7;
     const weekend = weekday === 0 || weekday === 6 ? 1.08 : 1;
     for (const [item, { base, price }] of Object.entries(MENU)) {
       const noise = 0.95 + rand() * 0.1;
